@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, ArrowRight, Brain, Eye, Hand, Globe, Mail, ExternalLink, ChevronDown } from 'lucide-react';
+import { Menu, X, ArrowRight, Brain, Eye, Hand, Globe, Mail, ExternalLink, ChevronDown, MapPin, Navigation } from 'lucide-react';
 
 /* Beyond Reality Lab Website */
 
@@ -7,6 +7,8 @@ const App = () => {
   const [activeSection, setActiveSection] = useState('home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  
+  // Contact Form State removed for static site optimization
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,7 +36,7 @@ const App = () => {
     { id: 'research', label: 'Research' },
     { id: 'people', label: 'People' },
     { id: 'publications', label: 'Publications' },
-    { id: 'contact', label: 'Join / Contact' },
+    { id: 'contact', label: 'Access / Contact' },
   ];
 
   const scrollToSection = (id) => {
@@ -137,7 +139,7 @@ const App = () => {
               onClick={() => scrollToSection('contact')}
               className="px-8 py-4 bg-transparent border border-slate-600 text-white font-medium rounded hover:border-cyan-400 hover:text-cyan-400 transition-colors"
             >
-              Join Us
+              Access / Contact
             </button>
           </div>
         </div>
@@ -153,9 +155,8 @@ const App = () => {
           <span className="text-cyan-400 font-bold text-sm whitespace-nowrap">LATEST NEWS</span>
           <div className="flex-1 overflow-hidden relative h-6">
             <div className="animate-marquee whitespace-nowrap text-slate-400 text-sm absolute">
-              <span className="mr-8">2025.04.01 研究室ウェブサイトを公開しました。</span>
-              <span className="mr-8">2025.03.15 情報処理学会全国大会で発表を行いました。</span>
-              <span className="mr-8">2025.02.01 筑波大学 システム情報系に松本啓吾研究室が発足しました。</span>
+              <span className="mr-8">2025.12.01 研究室ウェブサイトを公開しました。</span>
+              <span className="mr-8">2025.04.01 筑波大学 システム情報系に松本啓吾研究室が発足しました。</span>
             </div>
           </div>
         </div>
@@ -223,7 +224,7 @@ const App = () => {
               icon={<Globe className="w-8 h-8 text-cyan-400" />}
               title="Spatial Perception Hacking"
               subtitle="空間知覚のハッキング"
-              description="物理的には狭い部屋にいながら、脳には「無限の荒野を歩いている」と錯覚させる。視覚・触覚・前庭感覚（GVS）を統合的に操作し、Redirected Walking技術を進化させます。"
+              description="物理的には狭い部屋にいながら、脳には「無限の荒野を歩いている」と錯覚させる。視覚・固有感覚・前庭感覚を統合的に操作し、Redirected Walking技術を進化させます。"
               tags={["Redirected Walking", "Cross-modal", "Haptics"]}
               color="cyan"
             />
@@ -253,17 +254,17 @@ const App = () => {
           <SectionHeader title="PEOPLE" subtitle="Who we are" />
 
           <div className="bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden md:flex">
-            <div className="md:w-1/3 bg-slate-800 relative group">
-              {/* Photo Placeholder */}
-              <div className="h-full min-h-[300px] w-full bg-slate-700 flex items-center justify-center relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent z-10"></div>
-                {/* Simulated Image */}
-                <div className="text-slate-500 flex flex-col items-center z-0">
-                  <div className="w-32 h-32 rounded-full bg-slate-600 border-4 border-slate-500 mb-4 flex items-center justify-center">
-                    <span className="text-4xl">🙂</span>
-                  </div>
-                  <span className="text-sm">Prof. Matsumoto</span>
-                </div>
+            <div className="md:w-1/3 bg-slate-800 relative group min-h-[300px]">
+              {/* Photo */}
+              {/* ※実際の写真を使用する場合は、ここに画像をインポートしてsrcに設定してください */}
+              <img 
+                src="src/assets/matsumoto.jpg" 
+                alt="松本 啓吾 / Keigo Matsumoto"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent z-10"></div>
+              <div className="absolute bottom-4 left-6 z-20">
+                  <span className="text-white font-bold text-lg drop-shadow-md">Assist. Prof. Matsumoto</span>
               </div>
             </div>
             <div className="p-8 md:w-2/3 flex flex-col justify-center">
@@ -278,9 +279,9 @@ const App = () => {
               </blockquote>
 
               <div className="flex gap-4">
-                 {/* Social / Link Placeholders */}
-                 <SocialLink href="#" label="Google Scholar" />
-                 <SocialLink href="#" label="researchmap" />
+                 {/* Updated URLs based on search results */}
+                 <SocialLink href="https://scholar.google.com/citations?user=vf6PJHgAAAAJ&hl=ja" label="Google Scholar" />
+                 <SocialLink href="https://researchmap.jp/keigomatsumoto" label="researchmap" />
               </div>
             </div>
           </div>
@@ -289,8 +290,8 @@ const App = () => {
             <h3 className="text-xl font-bold text-white mb-6 border-b border-slate-800 pb-2">Members</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {/* Future members slots */}
+              <MemberSlot role="D1" status="Recruiting" />
               <MemberSlot role="M1" status="Recruiting" />
-              <MemberSlot role="B4" status="Recruiting" />
               <MemberSlot role="B4" status="Recruiting" />
               <MemberSlot role="Researcher" status="Open" />
             </div>
@@ -308,12 +309,23 @@ const App = () => {
           </p>
           
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-             <a href="#" className="flex items-center justify-center gap-3 px-6 py-4 bg-slate-800 border border-slate-700 rounded-lg hover:bg-slate-700 hover:border-cyan-500 transition-all group">
+             {/* Updated URLs based on search results */}
+             <a 
+               href="https://scholar.google.com/citations?user=vf6PJHgAAAAJ&hl=ja" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               className="flex items-center justify-center gap-3 px-6 py-4 bg-slate-800 border border-slate-700 rounded-lg hover:bg-slate-700 hover:border-cyan-500 transition-all group"
+             >
                <Globe className="w-5 h-5 text-cyan-400" />
                <span className="text-white font-medium">Google Scholar</span>
                <ExternalLink className="w-4 h-4 text-slate-500 group-hover:text-white" />
              </a>
-             <a href="#" className="flex items-center justify-center gap-3 px-6 py-4 bg-slate-800 border border-slate-700 rounded-lg hover:bg-slate-700 hover:border-orange-500 transition-all group">
+             <a 
+               href="https://researchmap.jp/keigomatsumoto" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               className="flex items-center justify-center gap-3 px-6 py-4 bg-slate-800 border border-slate-700 rounded-lg hover:bg-slate-700 hover:border-orange-500 transition-all group"
+             >
                <Globe className="w-5 h-5 text-orange-400" />
                <span className="text-white font-medium">researchmap</span>
                <ExternalLink className="w-4 h-4 text-slate-500 group-hover:text-white" />
@@ -347,40 +359,72 @@ const App = () => {
                 <p className="text-sm text-slate-400 mb-4">
                   研究室見学や面談は随時受け付けています。まずはメールにてご連絡ください。
                 </p>
-                <a href="mailto:contact@lab.example.com" className="inline-flex items-center gap-2 text-cyan-400 font-bold hover:underline">
-                  <Mail className="w-4 h-4" /> contact@lab.example.com
+                <a href="mailto:matsumoto@iit.tsukuba.ac.jp" className="inline-flex items-center gap-2 text-cyan-400 font-bold hover:underline">
+                  <Mail className="w-4 h-4" /> matsumoto@iit.tsukuba.ac.jp
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Contact Form */}
+          {/* Access & Location (Replaced Contact Form) */}
           <div>
             <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
               <span className="w-2 h-8 bg-orange-500 rounded-full"></span>
-              Contact Form
+              Access & Location
             </h3>
-            <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-              <div>
-                <label className="block text-sm font-medium text-slate-400 mb-1">Name / お名前</label>
-                <input type="text" className="w-full bg-slate-900 border border-slate-700 rounded p-3 text-white focus:outline-none focus:border-cyan-500 transition-colors" placeholder="Taro Tsukuba" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-400 mb-1">Email / メールアドレス</label>
-                <input type="email" className="w-full bg-slate-900 border border-slate-700 rounded p-3 text-white focus:outline-none focus:border-cyan-500 transition-colors" placeholder="taro@example.com" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-400 mb-1">Affiliation / ご所属</label>
-                <input type="text" className="w-full bg-slate-900 border border-slate-700 rounded p-3 text-white focus:outline-none focus:border-cyan-500 transition-colors" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-400 mb-1">Message / お問い合わせ内容</label>
-                <textarea rows="4" className="w-full bg-slate-900 border border-slate-700 rounded p-3 text-white focus:outline-none focus:border-cyan-500 transition-colors"></textarea>
-              </div>
-              <button className="w-full bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold py-4 rounded shadow-lg shadow-cyan-900/50 transition-all transform hover:-translate-y-1">
-                Send Message
-              </button>
-            </form>
+            
+            <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-8 space-y-8 backdrop-blur-sm">
+                
+                {/* Address */}
+                <div className="flex gap-4">
+                    <div className="mt-1 bg-slate-800 p-2 rounded-lg h-fit">
+                        <MapPin className="w-6 h-6 text-orange-400" />
+                    </div>
+                    <div>
+                        <h4 className="text-white font-bold text-lg mb-2">Laboratory Address</h4>
+                        <p className="text-slate-300 leading-relaxed">
+                            〒305-8573<br/>
+                            茨城県つくば市天王台1-1-1<br/>
+                            筑波大学 第三エリア (3D棟/3F棟)<br/>
+                            <span className="text-sm text-slate-500">※ 詳細な部屋番号はアポイントメント時にお伝えします</span>
+                        </p>
+                    </div>
+                </div>
+
+                {/* Transportation */}
+                <div className="flex gap-4">
+                    <div className="mt-1 bg-slate-800 p-2 rounded-lg h-fit">
+                        <Navigation className="w-6 h-6 text-purple-400" />
+                    </div>
+                    <div>
+                        <h4 className="text-white font-bold text-lg mb-2">Transportation</h4>
+                        <div className="space-y-4 text-slate-300 text-sm">
+                            <p>
+                                <span className="block text-slate-400 font-bold text-xs mb-1">BY TRAIN & BUS</span>
+                                つくばエクスプレス「つくば駅」A3出口よりバスターミナル6番乗り場へ。<br/>
+                                「筑波大学循環（右回り）」行きバスに乗車、「第三エリア前」下車すぐ。
+                            </p>
+                            <p>
+                                <span className="block text-slate-400 font-bold text-xs mb-1">BY CAR</span>
+                                常磐自動車道「桜土浦IC」より約20分。<br/>
+                                学内への入構にはゲート通過のための手続きが必要です。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Map Link Button */}
+                <div className="pt-2">
+                    <a 
+                        href="https://www.tsukuba.ac.jp/images/pdf/ut_map_tsukuba_naka.pdf" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="w-full flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-bold py-4 rounded-lg border border-slate-700 hover:border-orange-500 transition-all group"
+                    >
+                        View Campus Map <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-white" />
+                    </a>
+                </div>
+            </div>
           </div>
         </div>
       </section>
@@ -460,7 +504,12 @@ const MemberSlot = ({ role, status }) => (
 );
 
 const SocialLink = ({ href, label }) => (
-  <a href={href} className="text-slate-400 hover:text-white text-sm border-b border-transparent hover:border-slate-400 transition-all">
+  <a 
+    href={href} 
+    target="_blank" 
+    rel="noopener noreferrer" 
+    className="text-slate-400 hover:text-white text-sm border-b border-transparent hover:border-slate-400 transition-all cursor-pointer"
+  >
     {label}
   </a>
 );

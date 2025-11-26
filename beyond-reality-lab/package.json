@@ -2,7 +2,7 @@
   "name": "beyond-reality-lab",
   "private": true,
   "version": "0.0.0",
-  "homepage": "https://keigom.github.io/beyond-reality-lab",
+  "homepage": "https://Beyond-Reality-Laboratory.github.io/my-lab",
   "type": "module",
   "scripts": {
     "dev": "vite",

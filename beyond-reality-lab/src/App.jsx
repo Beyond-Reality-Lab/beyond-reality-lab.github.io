@@ -1,25 +1,52 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, ArrowRight, Brain, Eye, Hand, Globe, Mail, ExternalLink, ChevronDown, MapPin, Navigation } from 'lucide-react';
+import { 
+  Menu, X, ArrowRight, Brain, Eye, Hand, Globe, Mail, 
+  ExternalLink, ChevronDown, MapPin, Navigation, 
+  Users, Building2, Lightbulb, Calendar, HelpCircle 
+} from 'lucide-react';
 
-/* Beyond Reality Lab Website */
+/* Beyond Reality Lab Website 
+  Updated based on persona-based feedback
+*/
+
+// ▼ 画像を使用する場合は、ここにimport文を追加し、下の変数(visionImagesなど)で使ってください
+import matsumotoImg from './assets/matsumoto.jpg';
 
 const App = () => {
   const [activeSection, setActiveSection] = useState('home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  
-  // Contact Form State removed for static site optimization
+  const [visionSlideIndex, setVisionSlideIndex] = useState(0);
 
+  // Vision Slideshow Images (Placeholder URLs)
+  // ※手持ちの画像がある場合は、importした変数を配列に入れてください
+  const visionImages = [
+    "https://images.unsplash.com/photo-1614726365723-49cfae96c4b4?q=80&w=1000&auto=format&fit=crop", 
+    "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000&auto=format&fit=crop", 
+    "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=1000&auto=format&fit=crop", 
+    "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1000&auto=format&fit=crop"
+  ];
+
+  // Slideshow Timer
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setVisionSlideIndex((prev) => (prev + 1) % visionImages.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [visionImages.length]);
+
+  // Scroll Spy & Navbar Style
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
       
-      const sections = ['home', 'vision', 'research', 'people', 'publications', 'contact'];
+      const sections = ['home', 'vision', 'research', 'students', 'industry', 'people', 'publications', 'contact'];
       for (const section of sections) {
         const element = document.getElementById(section);
         if (element) {
           const rect = element.getBoundingClientRect();
-          if (rect.top <= 150 && rect.bottom >= 150) {
+          // Adjust detection area
+          if (rect.top <= 200 && rect.bottom >= 200) {
             setActiveSection(section);
             break;
           }
@@ -32,8 +59,9 @@ const App = () => {
 
   const navItems = [
     { id: 'home', label: 'Home' },
-    { id: 'vision', label: 'Vision' },
     { id: 'research', label: 'Research' },
+    { id: 'students', label: 'For Students' }, // New
+    { id: 'industry', label: 'For Industry' }, // New
     { id: 'people', label: 'People' },
     { id: 'publications', label: 'Publications' },
     { id: 'contact', label: 'Access / Contact' },
@@ -51,19 +79,22 @@ const App = () => {
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-orange-500 selection:text-white overflow-x-hidden">
       
       {/* Navigation */}
-      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-slate-950/90 backdrop-blur-md border-b border-slate-800 py-3' : 'bg-transparent py-6'}`}>
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-slate-950/95 backdrop-blur-md border-b border-slate-800 py-3 shadow-lg' : 'bg-transparent py-6'}`}>
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
           <div className="font-bold text-xl tracking-tighter flex items-center gap-2 cursor-pointer group" onClick={() => scrollToSection('home')}>
             <div className="w-8 h-8 bg-gradient-to-tr from-cyan-500 to-purple-600 rounded flex items-center justify-center group-hover:rotate-180 transition-transform duration-500">
               <span className="text-white text-lg">B</span>
             </div>
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400 hidden sm:inline-block">
               Beyond Reality Lab
+            </span>
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400 sm:hidden">
+              BR Lab
             </span>
           </div>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex gap-8">
+          <div className="hidden lg:flex gap-6">
             {navItems.map((item) => (
               <button
                 key={item.id}
@@ -77,14 +108,14 @@ const App = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <button className="md:hidden text-white" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <button className="lg:hidden text-white" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? <X /> : <Menu />}
           </button>
         </div>
 
         {/* Mobile Nav Overlay */}
         {isMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 w-full bg-slate-900 border-b border-slate-800 p-6 flex flex-col gap-4 shadow-2xl">
+          <div className="lg:hidden absolute top-full left-0 w-full bg-slate-900 border-b border-slate-800 p-6 flex flex-col gap-4 shadow-2xl">
             {navItems.map((item) => (
               <button
                 key={item.id}
@@ -100,11 +131,10 @@ const App = () => {
 
       {/* Hero Section */}
       <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-        {/* Abstract Background Animation Container */}
+        {/* Abstract Background */}
         <div className="absolute inset-0 z-0">
           <BackgroundCanvas />
           <div className="absolute inset-0 bg-gradient-to-b from-slate-950/20 via-slate-950/50 to-slate-950 pointer-events-none"></div>
-          {/* Aesthetic Overlay: Left is dark/mono, Right is vivid */}
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-transparent to-purple-900/20 pointer-events-none mix-blend-overlay"></div>
         </div>
 
@@ -115,31 +145,38 @@ const App = () => {
             </span>
           </div>
           
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-6 text-white leading-tight">
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-4 text-white leading-tight">
             <span className="block mb-2 md:mb-0">HACK</span>
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-white to-purple-500 blur-sm absolute select-none opacity-50 animate-pulse">PERCEPTION</span>
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-white to-purple-500 relative">PERCEPTION</span>
           </h1>
           
-          <p className="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto mb-10 font-light">
-            知覚をハックし、物理的現実を超えろ。<br/>
-            <span className="text-slate-500 text-base md:text-lg mt-2 block">
-              Computational Perception & Engineering
-            </span>
+          {/* General Audience Friendly Description */}
+          <p className="text-lg md:text-2xl text-white font-medium mb-4 max-w-3xl mx-auto">
+             人の感覚や行動を理解し、拡張する
+          </p>
+          <p className="text-sm md:text-base text-slate-400 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+            VRやHCIの技術を用いて「現実とは何か」を問い直し、物理的な制約（空間・時間・身体）から解き放たれた新しい体験を実装します
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <button 
-              onClick={() => scrollToSection('vision')}
-              className="px-8 py-4 bg-white text-slate-950 font-bold rounded hover:bg-cyan-50 transition-colors flex items-center gap-2 group"
+              onClick={() => scrollToSection('research')}
+              className="px-8 py-4 bg-white text-slate-950 font-bold rounded hover:bg-cyan-50 transition-colors flex items-center gap-2 group shadow-lg shadow-cyan-900/20"
             >
-              Explore Vision <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              Our Research <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
             <button 
-              onClick={() => scrollToSection('contact')}
-              className="px-8 py-4 bg-transparent border border-slate-600 text-white font-medium rounded hover:border-cyan-400 hover:text-cyan-400 transition-colors"
+              onClick={() => scrollToSection('students')}
+              className="px-8 py-4 bg-slate-800/50 border border-slate-600 text-white font-medium rounded hover:border-cyan-400 hover:text-cyan-400 hover:bg-slate-800 transition-colors"
             >
-              Access / Contact
+              For Students
+            </button>
+            <button 
+              onClick={() => scrollToSection('industry')}
+              className="px-8 py-4 bg-slate-800/50 border border-slate-600 text-white font-medium rounded hover:border-orange-400 hover:text-orange-400 hover:bg-slate-800 transition-colors"
+            >
+              For Industry
             </button>
           </div>
         </div>
@@ -182,30 +219,38 @@ const App = () => {
                 <div className="p-6 bg-slate-900/50 border-l-4 border-orange-500 rounded-r">
                   <h3 className="text-xl font-bold text-white mb-2">Engineering Intervention</h3>
                   <p className="text-slate-400">
-                    モデルに基づき、VR/Haptics技術で工学的に介入。脳が信じ込むような強力な「錯覚」を実装します。
+                    モデルに基づき、VR/HCI技術で工学的に介入。脳が信じ込むような強力な「錯覚」を実装します。
                   </p>
                 </div>
               </div>
             </div>
             
-            {/* Conceptual Visual */}
-            <div className="relative h-96 w-full rounded-2xl overflow-hidden group">
-              <div className="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-950"></div>
-              {/* Graphic representation of Perception */}
-              <div className="absolute inset-0 flex items-center justify-center">
+            {/* Vision Slideshow */}
+            <div className="relative h-96 w-full rounded-2xl overflow-hidden group bg-slate-900 border border-slate-800 shadow-2xl">
+              {visionImages.map((img, index) => (
+                <div 
+                  key={index}
+                  className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === visionSlideIndex ? 'opacity-40' : 'opacity-0'}`}
+                >
+                  <img src={img} alt="Vision Concept" className="w-full h-full object-cover mix-blend-luminosity" />
+                </div>
+              ))}
+              <div className="absolute inset-0 bg-gradient-to-br from-slate-950/80 to-transparent z-0"></div>
+              
+              <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
                  <div className="relative w-48 h-48">
                     <div className="absolute inset-0 border-2 border-slate-600 rounded-full animate-ping opacity-20"></div>
                     <div className="absolute inset-4 border border-cyan-500/50 rounded-full animate-spin-slow"></div>
                     <div className="absolute inset-0 flex items-center justify-center">
-                       <Brain className="w-16 h-16 text-white" />
+                       <Brain className="w-16 h-16 text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]" />
                     </div>
-                    {/* Particles */}
-                    <div className="absolute -top-10 -right-10 w-24 h-24 bg-purple-500/20 rounded-full blur-2xl"></div>
-                    <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-orange-500/20 rounded-full blur-2xl"></div>
                  </div>
               </div>
-              <div className="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 to-transparent">
-                <p className="text-sm text-slate-300 font-mono">System: Neural_Reality_Override_v1.0</p>
+              <div className="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/90 to-transparent z-20">
+                <p className="text-sm text-cyan-400 font-mono flex items-center gap-2">
+                  <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                  System: Neural_Reality_Override_v1.0
+                </p>
               </div>
             </div>
           </div>
@@ -214,7 +259,6 @@ const App = () => {
 
       {/* Research Section */}
       <section id="research" className="py-24 bg-slate-900 relative overflow-hidden">
-        {/* Decorative Grid */}
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-5"></div>
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <SectionHeader title="RESEARCH" subtitle="Projects & Themes" />
@@ -224,7 +268,8 @@ const App = () => {
               icon={<Globe className="w-8 h-8 text-cyan-400" />}
               title="Spatial Perception Hacking"
               subtitle="空間知覚のハッキング"
-              description="物理的には狭い部屋にいながら、脳には「無限の荒野を歩いている」と錯覚させる。視覚・固有感覚・前庭感覚を統合的に操作し、Redirected Walking技術を進化させます。"
+              description="狭い物理空間で、無限のVR空間を歩き回る技術（Redirected Walking）などを研究しています。視覚・触覚・前庭感覚を操作し、脳の空間認識をハックします。"
+              application="【応用】家庭用VRでの広大なフィールド移動、リハビリテーション"
               tags={["Redirected Walking", "Cross-modal", "Haptics"]}
               color="cyan"
             />
@@ -232,7 +277,8 @@ const App = () => {
               icon={<Hand className="w-8 h-8 text-orange-400" />}
               title="Augmented Embodiment"
               subtitle="身体性の拡張"
-              description="VRアバタと実身体の動きに意図的な「ズレ」を生じさせ、身体図式を変容させる。人間が本来持っていない身体能力の獲得や、届かない場所に手が届く体験を実現します。"
+              description="アバタの手足の動きを操作することで、人間が本来持っていない身体能力（伸びる腕、分裂する手など）を獲得させる研究です。身体図式の変容メカニズムを探ります。"
+              application="【応用】遠隔ロボット操作の効率化、メタバースでの身体能力拡張"
               tags={["Redirected Hand", "Avatar", "Body Schema"]}
               color="orange"
             />
@@ -240,10 +286,140 @@ const App = () => {
               icon={<Brain className="w-8 h-8 text-purple-400" />}
               title="Computational Modeling"
               subtitle="知覚の計算モデル"
-              description="自由エネルギー原理などの理論を用いて、人間が外界をどう知覚・予測しているかをモデル化。理論に裏打ちされた、より効率的で強力な錯覚提示手法を構築します。"
+              description="人間がどのように世界を知覚・予測しているかを数理モデル化（自由エネルギー原理など）します。経験則ではなく、理論に基づいた強力な錯覚生成手法を構築します。"
+              application="【応用】酔わないVR移動手法の最適化、UI/UXの自動最適化"
               tags={["Free Energy Principle", "Psychophysics", "Optimization"]}
               color="purple"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* NEW: For Students Section */}
+      <section id="students" className="py-24 bg-slate-950">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="flex items-center gap-4 mb-12">
+            <div className="p-3 bg-cyan-900/30 rounded-lg">
+              <Users className="w-8 h-8 text-cyan-400" />
+            </div>
+            <div>
+              <h2 className="text-3xl font-bold text-white">For Students</h2>
+              <p className="text-slate-400">配属を希望する学生の皆さんへ</p>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 mb-12">
+            <div className="bg-slate-900 border border-slate-800 p-6 rounded-xl">
+              <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                <Calendar className="w-5 h-5 text-cyan-400" />
+                Lab Life (活動イメージ)
+              </h3>
+              <ul className="space-y-3 text-slate-300 text-sm">
+                <li className="flex gap-2"><span className="text-cyan-400">●</span> <b>コアタイムなし:</b> 研究は自主性を重んじます。成果が出れば自分のペースでOK。</li>
+                <li className="flex gap-2"><span className="text-cyan-400">●</span> <b>全体ゼミ (週1回):</b> 進捗報告や論文紹介を行います。</li>
+                <li className="flex gap-2"><span className="text-cyan-400">●</span> <b>1on1 (随時):</b> 教員と個別にディスカッションする時間を大切にしています。</li>
+                <li className="flex gap-2"><span className="text-cyan-400">●</span> <b>開発と実験:</b> Unityでの実装や実験が活動の中心です。</li>
+              </ul>
+            </div>
+            <div className="bg-slate-900 border border-slate-800 p-6 rounded-xl">
+               <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                <Lightbulb className="w-5 h-5 text-orange-400" />
+                Skills & Mindset
+              </h3>
+              <ul className="space-y-3 text-slate-300 text-sm">
+                <li className="flex gap-2"><span className="text-orange-400">●</span> <b>歓迎スキル:</b> Unity (C#), Python, R, 電子工作, 3Dモデリング</li>
+                <li className="flex gap-2"><span className="text-orange-400">●</span> <b>知的好奇心:</b> 「人間」への興味と「技術」への探求心があること</li>
+                <li className="flex gap-2"><span className="text-orange-400">●</span> <b>自走力:</b> 未知の問題に対して、自分で調べて手を動かせること</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Q&A Accordion Style (Simplified) */}
+          <div className="space-y-4">
+            <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+               <HelpCircle className="w-5 h-5 text-purple-400" /> Q & A
+            </h3>
+            <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-800">
+              <h4 className="font-bold text-white mb-2">Q. プログラミングに自信がありませんが大丈夫ですか？</h4>
+              <p className="text-slate-400 text-sm">A. 配属後に学ぶ意欲があれば大丈夫です。ただし、研究では必ず実装が必要になるため、自ら学習する姿勢が不可欠です。</p>
+            </div>
+            <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-800">
+              <h4 className="font-bold text-white mb-2">Q. 文系出身や心理学専攻でも応募できますか？</h4>
+              <p className="text-slate-400 text-sm">A. はい、歓迎します。当研究室は心理物理学的な実験手法も重視しているため、実験計画や統計解析の知識は大いに役立ちます。</p>
+            </div>
+          </div>
+
+          <div className="mt-8 text-center">
+             <a href="#contact" className="inline-block px-8 py-3 bg-cyan-900/50 text-cyan-300 border border-cyan-700 rounded-full hover:bg-cyan-900 transition-colors font-bold text-sm">
+                研究室見学・面談を申し込む
+             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* NEW: For Industry Section */}
+      <section id="industry" className="py-24 bg-slate-900">
+        <div className="max-w-5xl mx-auto px-6">
+           <div className="flex items-center gap-4 mb-12">
+            <div className="p-3 bg-orange-900/30 rounded-lg">
+              <Building2 className="w-8 h-8 text-orange-400" />
+            </div>
+            <div>
+              <h2 className="text-3xl font-bold text-white">For Industry</h2>
+              <p className="text-slate-400">企業の皆様へ（共同研究・技術相談）</p>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12">
+            <div>
+              <h3 className="text-xl font-bold text-white mb-4 border-l-4 border-orange-500 pl-4">
+                想定される応用分野
+              </h3>
+              <p className="text-slate-300 mb-6 leading-relaxed">
+                当研究室の「知覚操作」「身体性拡張」技術は、エンターテインメントに限らず、幅広い産業分野への応用が可能です。
+              </p>
+              <ul className="grid gap-3">
+                {[
+                  "メタバース・VR空間での移動インターフェース",
+                  "遠隔操作ロボット・重機の操作性向上",
+                  "リハビリテーション・運動トレーニング",
+                  "錯覚を利用した新しいアミューズメント体験",
+                  "触覚フィードバックデバイスの評価・開発"
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 bg-slate-800 p-3 rounded text-sm text-slate-200">
+                    <ArrowRight className="w-4 h-4 text-orange-400 flex-shrink-0" /> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xl font-bold text-white mb-4 border-l-4 border-cyan-500 pl-4">
+                産学連携の流れ
+              </h3>
+              <div className="space-y-6 relative before:absolute before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-700">
+                <div className="relative pl-10">
+                  <div className="absolute left-0 top-0 w-7 h-7 bg-slate-800 border-2 border-cyan-500 rounded-full flex items-center justify-center text-xs font-bold">1</div>
+                  <h4 className="font-bold text-white">お問い合わせ・技術相談</h4>
+                  <p className="text-sm text-slate-400 mt-1">まずはメールにてご連絡ください。オンラインでのカジュアルな面談も可能です。</p>
+                </div>
+                <div className="relative pl-10">
+                  <div className="absolute left-0 top-0 w-7 h-7 bg-slate-800 border-2 border-cyan-500 rounded-full flex items-center justify-center text-xs font-bold">2</div>
+                  <h4 className="font-bold text-white">テーマ検討・リソース確認</h4>
+                  <p className="text-sm text-slate-400 mt-1">貴社の課題と当研究室のシーズ（技術・知見）がマッチするか検討します。</p>
+                </div>
+                <div className="relative pl-10">
+                  <div className="absolute left-0 top-0 w-7 h-7 bg-slate-800 border-2 border-cyan-500 rounded-full flex items-center justify-center text-xs font-bold">3</div>
+                  <h4 className="font-bold text-white">共同研究契約の締結</h4>
+                  <p className="text-sm text-slate-400 mt-1">筑波大学の産学連携本部を通じ、契約書・NDAなどを締結し研究を開始します。</p>
+                </div>
+              </div>
+              <div className="mt-8">
+                 <a href="#contact" className="text-orange-400 font-bold hover:underline flex items-center gap-2">
+                    お問い合わせはこちら <ArrowRight className="w-4 h-4" />
+                 </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -255,10 +431,14 @@ const App = () => {
 
           <div className="bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden md:flex">
             <div className="md:w-1/3 bg-slate-800 relative group min-h-[300px]">
-              {/* Photo */}
-              {/* ※実際の写真を使用する場合は、ここに画像をインポートしてsrcに設定してください */}
+              {/* Photo Placeholder */}
+              {/* [画像差し替え手順]
+                 1. プロジェクトの src/assets フォルダに写真(例: matsumoto.jpg)を入れる
+                 2. このファイルの先頭で import matsumotoImg from './assets/matsumoto.jpg' する
+                 3. 下の img src を {matsumotoImg} に書き換える
+              */}
               <img 
-                src="src/assets/matsumoto.jpg" 
+                src={matsumotoImg} 
                 alt="松本 啓吾 / Keigo Matsumoto"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
@@ -274,14 +454,14 @@ const App = () => {
                 <p className="text-slate-500 text-sm mt-1">筑波大学 システム情報系 / University of Tsukuba</p>
               </div>
               
-              <blockquote className="text-slate-300 italic mb-6 border-l-2 border-slate-700 pl-4 py-1">
-                「『現実とは何か？』という問いを、哲学ではなく工学で解き明かしたい人。ビヨンドリアリティ研究室は、そんな好奇心と実装力を持った仲間を歓迎します。一緒に、教科書に載っていない新しい現実を作りましょう。」
+              <blockquote className="text-slate-300 italic mb-6 border-l-2 border-slate-700 pl-4 py-1 text-sm leading-relaxed">
+                「『現実とは何か？』という問いを、理工学的に解き明かしたい人。ビヨンドリアリティ研究室は、そんな好奇心と実装力を持った仲間を歓迎します。一緒に、教科書に載っていない新しい現実を作りましょう。」
               </blockquote>
 
               <div className="flex gap-4">
-                 {/* Updated URLs based on search results */}
-                 <SocialLink href="https://scholar.google.com/citations?user=vf6PJHgAAAAJ&hl=ja" label="Google Scholar" />
-                 <SocialLink href="https://researchmap.jp/keigomatsumoto" label="researchmap" />
+                <SocialLink href="https://keigomatsumoto.net/" label="Personal Website" />
+                <SocialLink href="https://scholar.google.com/citations?user=vf6PJHgAAAAJ&hl=ja" label="Google Scholar" />
+                <SocialLink href="https://researchmap.jp/keigomatsumoto" label="researchmap" />
               </div>
             </div>
           </div>
@@ -289,7 +469,6 @@ const App = () => {
           <div className="mt-16">
             <h3 className="text-xl font-bold text-white mb-6 border-b border-slate-800 pb-2">Members</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {/* Future members slots */}
               <MemberSlot role="D1" status="Recruiting" />
               <MemberSlot role="M1" status="Recruiting" />
               <MemberSlot role="B4" status="Recruiting" />
@@ -305,11 +484,11 @@ const App = () => {
           <SectionHeader title="PUBLICATIONS" subtitle="Academic Achievements" />
           
           <p className="text-slate-400 mb-8">
-            最新の研究成果および過去の業績は、以下の外部データベースにて公開しています。
+            主要な研究成果リストおよび最新の業績は、以下のデータベースにて随時更新しています。<br className="hidden md:inline"/>
+            代表的な論文については、各Researchプロジェクトの詳細からもご覧いただけます。
           </p>
           
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-             {/* Updated URLs based on search results */}
              <a 
                href="https://scholar.google.com/citations?user=vf6PJHgAAAAJ&hl=ja" 
                target="_blank" 
@@ -334,43 +513,40 @@ const App = () => {
         </div>
       </section>
 
-      {/* Contact Section */}
+      {/* Access / Contact Section */}
       <section id="contact" className="py-24 bg-slate-950 relative">
         <div className="absolute inset-0 bg-gradient-to-t from-purple-900/10 to-transparent pointer-events-none"></div>
         <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16">
           
-          {/* For Students */}
+          {/* For Students / Inquiries */}
           <div>
             <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
               <span className="w-2 h-8 bg-cyan-400 rounded-full"></span>
-              For Students (配属希望の方へ)
+              Contact
             </h3>
             <div className="prose prose-invert prose-slate">
               <p className="text-slate-300">
-                筑波大学システム情報系の学生で、当研究室への配属を希望する方を歓迎します。
+                研究内容に関するご質問、研究室見学の申し込み、講演・共同研究のご依頼などは、下記メールアドレスまでお気軽にご連絡ください。
               </p>
-              <h4 className="text-white font-bold mt-4">求める人物像・スキル</h4>
-              <ul className="list-disc pl-5 text-slate-400 space-y-2">
-                <li>Unity / C# / Python などのプログラミング経験、または強い習得意欲</li>
-                <li>人間の知覚や認知メカニズムへの深い興味</li>
-                <li>ハードウェア（電子工作、VRデバイス）をいじるのが好きな方</li>
-              </ul>
-              <div className="mt-8 p-6 bg-slate-900 border border-slate-800 rounded-lg">
-                <p className="text-sm text-slate-400 mb-4">
-                  研究室見学や面談は随時受け付けています。まずはメールにてご連絡ください。
-                </p>
-                <a href="mailto:matsumoto@iit.tsukuba.ac.jp" className="inline-flex items-center gap-2 text-cyan-400 font-bold hover:underline">
-                  <Mail className="w-4 h-4" /> matsumoto@iit.tsukuba.ac.jp
+              
+              <div className="my-8 p-6 bg-slate-900/80 border border-slate-700 rounded-xl relative group overflow-hidden">
+                <div className="absolute top-0 right-0 p-2 opacity-50">
+                    <Mail className="w-12 h-12 text-slate-700" />
+                </div>
+                <h4 className="text-slate-400 text-sm font-bold uppercase tracking-wider mb-2">Email</h4>
+                <a href="mailto:matsumoto@iit.tsukuba.ac.jp" className="text-xl md:text-2xl font-mono text-cyan-400 font-bold hover:text-cyan-300 transition-colors break-all">
+                  matsumoto@iit.tsukuba.ac.jp
                 </a>
+                <p className="text-xs text-slate-500 mt-2">※ クリックでメールソフトが起動します</p>
               </div>
             </div>
           </div>
 
-          {/* Access & Location (Replaced Contact Form) */}
+          {/* Access & Location */}
           <div>
             <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
               <span className="w-2 h-8 bg-orange-500 rounded-full"></span>
-              Access & Location
+              Access
             </h3>
             
             <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-8 space-y-8 backdrop-blur-sm">
@@ -382,11 +558,10 @@ const App = () => {
                     </div>
                     <div>
                         <h4 className="text-white font-bold text-lg mb-2">Laboratory Address</h4>
-                        <p className="text-slate-300 leading-relaxed">
+                        <p className="text-slate-300 leading-relaxed text-sm">
                             〒305-8573<br/>
                             茨城県つくば市天王台1-1-1<br/>
-                            筑波大学 第三エリア (3D棟/3F棟)<br/>
-                            <span className="text-sm text-slate-500">※ 詳細な部屋番号はアポイントメント時にお伝えします</span>
+                            筑波大学 第三エリア 3D棟<br/>
                         </p>
                     </div>
                 </div>
@@ -404,11 +579,6 @@ const App = () => {
                                 つくばエクスプレス「つくば駅」A3出口よりバスターミナル6番乗り場へ。<br/>
                                 「筑波大学循環（右回り）」行きバスに乗車、「第三エリア前」下車すぐ。
                             </p>
-                            <p>
-                                <span className="block text-slate-400 font-bold text-xs mb-1">BY CAR</span>
-                                常磐自動車道「桜土浦IC」より約20分。<br/>
-                                学内への入構にはゲート通過のための手続きが必要です。
-                            </p>
                         </div>
                     </div>
                 </div>
@@ -421,7 +591,7 @@ const App = () => {
                         rel="noopener noreferrer"
                         className="w-full flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-bold py-4 rounded-lg border border-slate-700 hover:border-orange-500 transition-all group"
                     >
-                        View Campus Map <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-white" />
+                        Campus Map (PDF) <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-white" />
                     </a>
                 </div>
             </div>
@@ -441,7 +611,7 @@ const App = () => {
           </div>
           <div className="flex gap-6 text-slate-500 text-sm">
              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-             <a href="#" className="hover:text-white transition-colors">Access</a>
+             <a href="https://www.tsukuba.ac.jp/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">University of Tsukuba</a>
           </div>
           <div className="text-slate-600 text-sm">
             &copy; 2025 Beyond Reality Lab.
@@ -462,7 +632,7 @@ const SectionHeader = ({ title, subtitle }) => (
   </div>
 );
 
-const ProjectCard = ({ icon, title, subtitle, description, tags, color }) => {
+const ProjectCard = ({ icon, title, subtitle, description, application, tags, color }) => {
   const colorClasses = {
     cyan: "group-hover:border-cyan-500/50 shadow-cyan-900/20",
     orange: "group-hover:border-orange-500/50 shadow-orange-900/20",
@@ -476,16 +646,24 @@ const ProjectCard = ({ icon, title, subtitle, description, tags, color }) => {
   };
 
   return (
-    <div className={`bg-slate-950 border border-slate-800 p-8 rounded-xl hover:-translate-y-2 transition-all duration-300 group hover:shadow-2xl ${colorClasses[color]}`}>
-      <div className={`mb-6 p-4 bg-slate-900 rounded-full inline-block ${textClasses[color]} bg-opacity-50`}>
+    <div className={`bg-slate-950 border border-slate-800 p-8 rounded-xl hover:-translate-y-2 transition-all duration-300 group hover:shadow-2xl h-full flex flex-col ${colorClasses[color]}`}>
+      <div className={`mb-6 p-4 bg-slate-900 rounded-full inline-block ${textClasses[color]} bg-opacity-50 w-fit`}>
         {icon}
       </div>
       <h3 className="text-2xl font-bold text-white mb-1">{title}</h3>
       <p className={`text-sm font-bold mb-4 ${textClasses[color]}`}>{subtitle}</p>
-      <p className="text-slate-400 mb-6 leading-relaxed text-sm">
+      
+      <p className="text-slate-400 mb-4 leading-relaxed text-sm flex-grow">
         {description}
       </p>
-      <div className="flex flex-wrap gap-2">
+      
+      {application && (
+        <div className="mb-6 p-3 bg-slate-900/50 rounded border-l-2 border-slate-700 text-xs text-slate-300">
+          {application}
+        </div>
+      )}
+
+      <div className="flex flex-wrap gap-2 mt-auto">
         {tags.map((tag, i) => (
           <span key={i} className="text-xs px-2 py-1 bg-slate-900 border border-slate-700 rounded text-slate-300">
             #{tag}
@@ -552,15 +730,12 @@ const BackgroundCanvas = () => {
       ctx.clearRect(0, 0, width, height);
       
       particles.forEach((p, i) => {
-        // Move
         p.x += p.vx;
         p.y += p.vy;
         
-        // Bounce
         if (p.x < 0 || p.x > width) p.vx *= -1;
         if (p.y < 0 || p.y > height) p.vy *= -1;
 
-        // Mouse interaction (Perception Hacking effect: repulsion)
         if (mouse.x != null) {
             const dx = p.x - mouse.x;
             const dy = p.y - mouse.y;
@@ -572,13 +747,11 @@ const BackgroundCanvas = () => {
             }
         }
         
-        // Draw particle
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = p.color + '0.5)';
         ctx.fill();
         
-        // Connect lines
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dx = p.x - p2.x;

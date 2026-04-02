@@ -48,6 +48,182 @@
         max-width: 48rem;
         font-size: 1rem;
       }
+
+      [data-research-figure="keigo-overview"] {
+        position: relative;
+        background: linear-gradient(135deg, #020617 0%, #0f172a 60%, #111827 100%);
+      }
+
+      [data-research-figure="keigo-overview"] > *:not(.research-teaser-slideshow) {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .research-teaser-slideshow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .research-teaser-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: scale(1.04);
+        transition:
+          opacity 900ms ease,
+          transform 5200ms ease;
+      }
+
+      .research-teaser-slide.is-active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .research-teaser-slide::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        transform: scale(1.01);
+      }
+
+      .research-teaser-slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(2, 6, 23, 0.14) 0%, rgba(2, 6, 23, 0.26) 45%, rgba(2, 6, 23, 0.92) 100%);
+      }
+
+      .research-teaser-copy {
+        position: absolute;
+        right: 1.25rem;
+        bottom: 1.15rem;
+        left: 1.25rem;
+        z-index: 1;
+        max-width: 34rem;
+      }
+
+      .research-teaser-kicker {
+        display: inline-block;
+        margin-bottom: 0.65rem;
+        padding: 0.25rem 0.55rem;
+        border-radius: 999px;
+        border: 1px solid rgba(125, 211, 252, 0.3);
+        background: rgba(8, 145, 178, 0.16);
+        color: #bae6fd;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+
+      .research-teaser-title {
+        margin: 0 0 0.35rem;
+        color: #f8fafc;
+        font-size: 1.35rem;
+        font-weight: 800;
+        line-height: 1.15;
+      }
+
+      .research-teaser-description {
+        margin: 0;
+        color: #cbd5e1;
+        font-size: 0.86rem;
+        line-height: 1.45;
+      }
+
+      .research-teaser-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        z-index: 1;
+        padding: 0.38rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid rgba(74, 222, 128, 0.25);
+        background: rgba(15, 23, 42, 0.84);
+        color: #dcfce7;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .research-teaser-indicators {
+        position: absolute;
+        left: 1.25rem;
+        top: 1.1rem;
+        z-index: 1;
+        display: flex;
+        gap: 0.45rem;
+      }
+
+      .research-teaser-dot {
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 999px;
+        background: rgba(226, 232, 240, 0.34);
+        transition:
+          transform 240ms ease,
+          background-color 240ms ease;
+      }
+
+      .research-teaser-dot.is-active {
+        background: #67e8f9;
+        transform: scale(1.35);
+      }
+
+      .research-teaser-credit {
+        position: absolute;
+        right: 1.25rem;
+        top: 1.1rem;
+        z-index: 1;
+        padding: 0.38rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid rgba(74, 222, 128, 0.25);
+        background: rgba(15, 23, 42, 0.84);
+        color: #dcfce7;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .research-teaser-slide--unlimited::before {
+        background-image: url("/assets/source-unlimited-corridor-1.jpg");
+      }
+
+      .research-teaser-slide--adaptation::before {
+        background-image: url("/assets/source-adaptation-rdw-1.jpg");
+      }
+
+      .research-teaser-slide--vestibular::before {
+        background-image: url("/assets/source-vestibular-rdw-1.jpg");
+      }
+
+      @media (max-width: 768px) {
+        .research-teaser-copy {
+          right: 1rem;
+          bottom: 0.95rem;
+          left: 1rem;
+          max-width: none;
+        }
+
+        .research-teaser-title {
+          font-size: 1.05rem;
+        }
+
+        .research-teaser-description {
+          font-size: 0.74rem;
+        }
+
+        .research-teaser-credit {
+          right: 1rem;
+          top: auto;
+          bottom: 6.8rem;
+        }
+      }
     </style>
     <script type="application/ld+json">
       {
@@ -104,5 +280,122 @@
         <p>このサイトは JavaScript を利用しています。筑波大学 システム情報系 松本啓吾研究室の研究内容、メンバー、学生募集、共同研究案内、アクセス情報は JavaScript を有効にすると閲覧できます。</p>
       </section>
     </noscript>
+    <script>
+      (() => {
+        const targetLabel = "System: Neural_Reality_Override_v1.0";
+        const ariaLabel =
+          "Slideshow of published project teasers from Keigo Matsumoto's work, including Unlimited Corridor and redirected walking studies";
+
+        const teaserMarkup = `
+          <div class="research-teaser-slideshow" aria-hidden="true">
+            <div class="research-teaser-indicators">
+              <span class="research-teaser-dot is-active"></span>
+              <span class="research-teaser-dot"></span>
+              <span class="research-teaser-dot"></span>
+            </div>
+            <div class="research-teaser-credit">PUBLIC PROJECT IMAGES</div>
+            <section class="research-teaser-slide research-teaser-slide--unlimited is-active">
+              <div class="research-teaser-copy">
+                <div class="research-teaser-kicker">SIGGRAPH 2016</div>
+                <h3 class="research-teaser-title">Unlimited Corridor</h3>
+                <p class="research-teaser-description">Visuo-haptic redirected walking that turns a small physical installation into an apparently endless corridor.</p>
+              </div>
+            </section>
+            <section class="research-teaser-slide research-teaser-slide--adaptation">
+              <div class="research-teaser-copy">
+                <div class="research-teaser-kicker">TVCG 2021</div>
+                <h3 class="research-teaser-title">Continuous Curvature Manipulation</h3>
+                <p class="research-teaser-description">Dynamic gain control suppresses discomfort while keeping redirection effective.</p>
+              </div>
+            </section>
+            <section class="research-teaser-slide research-teaser-slide--vestibular">
+              <div class="research-teaser-copy">
+                <div class="research-teaser-kicker">ISMAR 2021</div>
+                <h3 class="research-teaser-title">Noisy Galvanic Vestibular Stimulation</h3>
+                <p class="research-teaser-description">Vestibular-noise intervention lowers cue reliability and supports stronger redirected walking.</p>
+              </div>
+            </section>
+          </div>
+        `;
+
+        const startResearchSlideshow = (card) => {
+          if (card.dataset.researchFigureRunning === "true") {
+            return;
+          }
+
+          const slides = Array.from(card.querySelectorAll(".research-teaser-slide"));
+          const dots = Array.from(card.querySelectorAll(".research-teaser-dot"));
+          if (slides.length === 0) {
+            return;
+          }
+
+          let current = 0;
+          const setActive = (index) => {
+            slides.forEach((slide, slideIndex) => {
+              slide.classList.toggle("is-active", slideIndex === index);
+            });
+            dots.forEach((dot, dotIndex) => {
+              dot.classList.toggle("is-active", dotIndex === index);
+            });
+          };
+
+          card.dataset.researchFigureRunning = "true";
+          window.setInterval(() => {
+            current = (current + 1) % slides.length;
+            setActive(current);
+          }, 4200);
+        };
+
+        const applyResearchFigure = () => {
+          const paragraphs = document.querySelectorAll("#root p");
+          for (const paragraph of paragraphs) {
+            if (!paragraph.textContent || !paragraph.textContent.includes(targetLabel)) {
+              continue;
+            }
+
+            const footer = paragraph.parentElement;
+            const card = footer && footer.parentElement;
+            if (!card) {
+              continue;
+            }
+
+            card.dataset.researchFigure = "keigo-overview";
+            card.setAttribute("role", "img");
+            card.setAttribute("aria-label", ariaLabel);
+            if (!card.querySelector(".research-teaser-slideshow")) {
+              card.insertAdjacentHTML("afterbegin", teaserMarkup);
+            }
+            startResearchSlideshow(card);
+            return true;
+          }
+
+          return false;
+        };
+
+        const initResearchFigureSwap = () => {
+          applyResearchFigure();
+
+          const root = document.getElementById("root");
+          if (!root) {
+            return;
+          }
+
+          const observer = new MutationObserver(() => {
+            applyResearchFigure();
+          });
+
+          observer.observe(root, {
+            childList: true,
+            subtree: true,
+          });
+        };
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", initResearchFigureSwap, { once: true });
+        } else {
+          initResearchFigureSwap();
+        }
+      })();
+    </script>
   </body>
 </html>

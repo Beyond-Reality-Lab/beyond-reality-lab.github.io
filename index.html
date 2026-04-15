@@ -172,6 +172,73 @@
         background-image: url("/assets/source-vestibular-rdw-1.jpg");
       }
 
+      .members-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+      }
+
+      .member-card {
+        position: relative;
+        min-height: 10rem;
+        padding: 1.25rem;
+        border: 1px solid rgba(51, 65, 85, 0.9);
+        border-radius: 1rem;
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(2, 6, 23, 0.96) 100%);
+        box-shadow: 0 20px 40px rgba(2, 6, 23, 0.2);
+        overflow: hidden;
+        transition:
+          transform 220ms ease,
+          border-color 220ms ease,
+          box-shadow 220ms ease;
+      }
+
+      .member-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(var(--member-accent), 0.28) 0%, rgba(var(--member-accent), 0) 68%);
+        pointer-events: none;
+      }
+
+      .member-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(var(--member-accent), 0.55);
+        box-shadow: 0 24px 48px rgba(2, 6, 23, 0.28);
+      }
+
+      .member-card__eyebrow,
+      .member-card__name,
+      .member-card__role {
+        position: relative;
+        z-index: 1;
+      }
+
+      .member-card__eyebrow {
+        margin: 0 0 0.85rem;
+        color: rgba(var(--member-accent), 0.92);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .member-card__name {
+        margin: 0 0 0.45rem;
+        color: #f8fafc;
+        font-size: 1.15rem;
+        font-weight: 800;
+        line-height: 1.3;
+      }
+
+      .member-card__role {
+        margin: 0;
+        color: #cbd5e1;
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.45;
+      }
+
       @media (max-width: 768px) {
         .research-teaser-copy {
           right: 1rem;
@@ -186,6 +253,11 @@
 
         .research-teaser-description {
           font-size: 0.74rem;
+        }
+
+        .member-card {
+          min-height: auto;
+          padding: 1.1rem;
         }
       }
     </style>
@@ -249,6 +321,12 @@
         const targetLabel = "System: Neural_Reality_Override_v1.0";
         const ariaLabel =
           "Slideshow of published project teasers from Keigo Matsumoto's work, including Unlimited Corridor and redirected walking studies";
+        const members = [
+          { name: "古跡 凛", role: "VR研・M2", accent: "249, 115, 22" },
+          { name: "入福 遥斗", role: "M1", accent: "192, 132, 252" },
+          { name: "髙木 雅弘", role: "B4", accent: "45, 212, 191" },
+          { name: "藤原 安路", role: "B1", accent: "244, 114, 182" },
+        ];
 
         const teaserMarkup = `
           <div class="research-teaser-slideshow" aria-hidden="true">
@@ -335,8 +413,50 @@
           return false;
         };
 
+        const applyMembersList = () => {
+          const peopleSection = document.getElementById("people");
+          if (!peopleSection) {
+            return false;
+          }
+
+          const membersHeading = Array.from(peopleSection.querySelectorAll("h3")).find((heading) => {
+            return heading.textContent && heading.textContent.trim() === "Members";
+          });
+          if (!membersHeading) {
+            return false;
+          }
+
+          const currentGrid = membersHeading.nextElementSibling;
+          if (!currentGrid) {
+            return false;
+          }
+          if (currentGrid.dataset.memberListApplied === "true") {
+            return true;
+          }
+
+          const replacement = document.createElement("div");
+          replacement.className = "members-grid";
+          replacement.dataset.memberListApplied = "true";
+          replacement.setAttribute("aria-label", "BR lab members");
+          replacement.innerHTML = members
+            .map(({ name, role, accent }) => {
+              return `
+                <article class="member-card" style="--member-accent: ${accent}">
+                  <p class="member-card__eyebrow">BR lab</p>
+                  <h4 class="member-card__name">${name}</h4>
+                  <p class="member-card__role">${role}</p>
+                </article>
+              `;
+            })
+            .join("");
+
+          currentGrid.replaceWith(replacement);
+          return true;
+        };
+
         const initResearchFigureSwap = () => {
           applyResearchFigure();
+          applyMembersList();
 
           const root = document.getElementById("root");
           if (!root) {
@@ -345,6 +465,7 @@
 
           const observer = new MutationObserver(() => {
             applyResearchFigure();
+            applyMembersList();
           });
 
           observer.observe(root, {

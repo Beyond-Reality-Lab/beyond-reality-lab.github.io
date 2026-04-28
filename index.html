@@ -174,14 +174,12 @@
 
       .members-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
         gap: 1rem;
       }
 
       .member-card {
         position: relative;
-        min-height: 10rem;
-        padding: 1.25rem;
         border: 1px solid rgba(51, 65, 85, 0.9);
         border-radius: 1rem;
         background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(2, 6, 23, 0.96) 100%);
@@ -197,7 +195,7 @@
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(135deg, rgba(var(--member-accent), 0.28) 0%, rgba(var(--member-accent), 0) 68%);
+        background: linear-gradient(160deg, rgba(var(--member-accent), 0.18) 0%, rgba(var(--member-accent), 0) 45%);
         pointer-events: none;
       }
 
@@ -205,6 +203,39 @@
         transform: translateY(-4px);
         border-color: rgba(var(--member-accent), 0.55);
         box-shadow: 0 24px 48px rgba(2, 6, 23, 0.28);
+      }
+
+      .member-card__photo-shell {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        background: #0f172a;
+        overflow: hidden;
+      }
+
+      .member-card__photo-shell::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(2, 6, 23, 0.04) 0%, rgba(2, 6, 23, 0.18) 58%, rgba(2, 6, 23, 0.72) 100%);
+        pointer-events: none;
+      }
+
+      .member-card__photo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 420ms ease;
+      }
+
+      .member-card:hover .member-card__photo {
+        transform: scale(1.04);
+      }
+
+      .member-card__body {
+        position: relative;
+        z-index: 1;
+        padding: 1rem 1.1rem 1.15rem;
       }
 
       .member-card__eyebrow,
@@ -255,9 +286,12 @@
           font-size: 0.74rem;
         }
 
-        .member-card {
-          min-height: auto;
-          padding: 1.1rem;
+        .members-grid {
+          grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        }
+
+        .member-card__body {
+          padding: 0.95rem 1rem 1.05rem;
         }
       }
     </style>
@@ -322,10 +356,10 @@
         const ariaLabel =
           "Slideshow of published project teasers from Keigo Matsumoto's work, including Unlimited Corridor and redirected walking studies";
         const members = [
-          { name: "古跡 凛", role: "VR研・M2", accent: "249, 115, 22" },
-          { name: "入福 遥斗", role: "M1", accent: "192, 132, 252" },
-          { name: "髙木 雅弘", role: "B4", accent: "45, 212, 191" },
-          { name: "藤原 安路", role: "B1", accent: "244, 114, 182" },
+          { name: "古跡 凛", role: "VR研・M2", accent: "249, 115, 22", photo: "/assets/member-koseki.jpg", position: "center 20%" },
+          { name: "入福 遥斗", role: "M1", accent: "192, 132, 252", photo: "/assets/member-irifuku.jpg", position: "center 18%" },
+          { name: "髙木 雅弘", role: "B4", accent: "45, 212, 191", photo: "/assets/member-takaki.jpg", position: "center 20%" },
+          { name: "藤原 安路", role: "B1", accent: "244, 114, 182", photo: "/assets/member-fujiwara.jpg", position: "center 20%" },
         ];
 
         const teaserMarkup = `
@@ -439,12 +473,17 @@
           replacement.dataset.memberListApplied = "true";
           replacement.setAttribute("aria-label", "BR lab members");
           replacement.innerHTML = members
-            .map(({ name, role, accent }) => {
+            .map(({ name, role, accent, photo, position }) => {
               return `
                 <article class="member-card" style="--member-accent: ${accent}">
-                  <p class="member-card__eyebrow">BR lab</p>
-                  <h4 class="member-card__name">${name}</h4>
-                  <p class="member-card__role">${role}</p>
+                  <div class="member-card__photo-shell">
+                    <img class="member-card__photo" src="${photo}" alt="${name} の写真" loading="lazy" decoding="async" style="object-position: ${position};" />
+                  </div>
+                  <div class="member-card__body">
+                    <p class="member-card__eyebrow">BR lab</p>
+                    <h4 class="member-card__name">${name}</h4>
+                    <p class="member-card__role">${role}</p>
+                  </div>
                 </article>
               `;
             })
